@@ -68,9 +68,14 @@ NEXT PHASE:    Phase 5: Floorplanning (for Person B)
 
 ### Person A Status
 ```
-NAME/LAPTOP OS: [FILL]
-LAST COMPLETED: [FILL]
-CURRENT TASK:   Phase 2 — Writing RTL (alu_pipeline.v + testbench)
+NAME/LAPTOP OS: Nandhika / Ubuntu 22.04 LTS (Dell Inspiron 15, i5)
+LAST COMPLETED: Phase 1 — All tools installed and verified
+                - iverilog + GTKWave 3.3.104
+                - Yosys 0.67+84 (via OSS CAD Suite)
+                - OpenSTA 2.0.17 (via OSS CAD Suite)
+                - Sky130 .lib cloned (efabless mirror, tt corner)
+                - Smoke test passed: smoke_and mapped to sky130_fd_sc_hd__and2_0 ✓
+CURRENT TASK:   Phase 2 — Compile and simulate RTL
 BLOCKED ON:     Nothing
 FILES PUSHED:   None yet
 ```
@@ -99,15 +104,21 @@ FILES PUSHED:   Folder structure created and pushed
 ### Phase 1: Environment Setup
 ```
 STATUS:        [x] Complete
-COMPLETED ON:  2026-07-18
-PERSON A DONE: [FILL]
-PERSON B DONE: All tools installed — Nix 2.6.0, OpenLane 2.3.10, KLayout 0.30.9,
+COMPLETED ON:  2026-07-21
+PERSON A DONE: 2026-07-21 — iverilog, GTKWave 3.3.104, Yosys 0.67+84, OpenSTA 2.0.17
+               (Yosys + OpenSTA via OSS CAD Suite), Sky130 .lib cloned.
+               Smoke test: 1-bit AND mapped to sky130_fd_sc_hd__and2_0 ✓
+PERSON B DONE: 2026-07-18 — All tools installed — Nix 2.6.0, OpenLane 2.3.10, KLayout 0.30.9,
                Sky130 PDK fetched, smoke test passed. /nix bind-mounted to /home
                to avoid filling root partition. 8 GB swapfile active.
 KEY OUTPUTS:   openlane --smoke-test passed ✓
+               yosys smoke_and test passed ✓
 NOTES:         apt KLayout (0.26.2) crashed on Wayland — fixed by installing
                official 0.30.9 .deb. Nix store bind-mounted to /home/nix-store
                because / is only 38 GB and Nix + OpenLane needs 15-20 GB.
+               Person A: OSS CAD Suite chosen over build-from-source (Yosys 0.9
+               was too old in apt; OSS CAD Suite provides modern Yosys 0.67+ +
+               OpenSTA 2.0.17 in one tarball). Source added to ~/.bashrc.
 ```
 
 ### Phase 2: RTL Design
@@ -188,6 +199,9 @@ NOTES:
 | Nix install failed — /nix not writable | Person B | `sudo chown -R akif /nix` then re-ran installer |
 | KLayout 0.29.x .deb URLs 404 | Person B | Used latest 0.30.9 from klayout.org/downloads/Ubuntu-22/ |
 | Spaces dropped when typing commands manually | Person B | Type commands carefully, use separate lines / copy-paste |
+| apt yosys is 0.9 (too old for Sky130) | Person A | Installed OSS CAD Suite (Yosys 0.67+, OpenSTA 2.0.17 bundled) |
+| `ppa:openroad/or-tools` not found | Person A | Switched to OSS CAD Suite instead of PPA |
+| `https://github.com/efabless/sky130_fd_sc_hd.git` 404 | Person A | Correct repo: `efabless/skywater-pdk-libs-sky130_fd_sc_hd.git` |
 
 ---
 
@@ -206,8 +220,8 @@ Example: [Phase2][A] Added pipelined ALU RTL and testbench
 
 ## LAST UPDATED
 ```
-Updated by:   Person B (Akif)
-Date & Time:  2026-07-18
-Next session: Person B waiting for Person A to push netlist + SDC.
-              Once ready: Phase 5 — Floorplanning in OpenLane 2.
+Updated by:   Person A (Nandhika)
+Date & Time:  2026-07-21
+Next session: Phase 2 — Compile and simulate ALU RTL with iverilog, view in GTKWave.
+              Then commit to feature/rtl-synth-timing branch and push to GitHub.
 ```
