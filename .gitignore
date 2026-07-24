@@ -1,0 +1,6 @@
+# OpenLane run intermediates — large & regeneratable (curated outputs in deliverables/)
+pnr/runs/
+__pycache__/
+*.pyc
+*.swp
+.DS_Store
