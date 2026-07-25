@@ -22,66 +22,37 @@ When starting a new chat, paste this file first and say:
 
 ---
 
-## FOLDER STRUCTURE
-```
-PipeCore-GDS/
-├── rtl/                         # Person A — Verilog source (alu_pipeline.v, alu_tb.v)
-├── synth/                       # Person A — standalone Yosys (synth.tcl, netlist/)
-├── timing/                      # Person A — standalone OpenSTA (constraints.sdc, reports/)
-├── pnr/
-│   ├── config.json              # Person B — OpenLane config (Option A: RTL, real SDC)
-│   ├── constraints.sdc          # Person B — copy of real SDC (set_fix_hold removed)
-│   ├── src/alu_pipeline.v       # Person B — RTL copy (OL2 readable-paths)
-│   └── runs/                    # gitignored (regeneratable); final views in deliverables/
-├── deliverables/                # ✅ curated tapeout package
-│   ├── gds/alu_pipeline.gds     # the chip
-│   ├── def/ lef/ netlist/ (nl, pnl)
-│   ├── sdf/  (9 corners)   spef/ (min/nom/max)
-│   └── reports/ (metrics.json, metrics.csv, SIGNOFF_SUMMARY.md)
-├── docs/                        # gds_full.png, gds_zoom.png
-├── reports/                     # area_report.txt (floorplan reference)
-├── README.md                    # portfolio front page (accurate: 8-bit, 2-stage)
-└── PROJECT_STATE.md             # THIS FILE
-```
-
----
-
 ## CURRENT STATUS
 
 ### Overall Phase
 ```
-CURRENT PHASE: Phase 7: Routing & GDS — TAPEOUT-CLEAN ✓ COMPLETE
-PHASE STATUS:  Phases 1–7 complete. Official tapeout-clean GDS published to GitHub.
-NEXT PHASE:    Phase 8: Final analysis + interview prep (both)
+CURRENT PHASE: Phase 8: Final Analysis ✓ COMPLETE
+PHASE STATUS:  ALL PHASES COMPLETE — PROJECT FINISHED 🎉
+NEXT PHASE:    None — ready for interviews!
 ```
 
 ### Person A Status
 ```
 NAME/LAPTOP OS: Nandhika / Ubuntu 22.04 LTS (Dell Inspiron 15, i5)
-LAST COMPLETED: Phase 4 — Static Timing Analysis with OpenSTA
-                - timing/constraints.sdc (10ns clock, 100MHz) + sta.tcl
-                - Setup slack: +6.55 ns ✓ (MET)   Hold slack: -0.14 ns ⚠️ (pre-CTS)
-                - TNS 0.00 | Clock skew 0.00 ns (pre-CTS) | Critical path 2.87 ns (~348 MHz max)
-CURRENT TASK:   Phases 1–4 done. Help Person B with Phase 8 (interview prep).
-BLOCKED ON:     Nothing
+LAST COMPLETED: Phase 8 — Final Analysis & Interview Prep
+                - Phase 2: RTL Design (25/25 tests passing)
+                - Phase 3: Synthesis (168 cells, 1,513.95 µm²)
+                - Phase 4: STA (setup +6.55ns, hold -0.14ns)
+                - Phase 8: Project summary created, interview Q&A prepared
+CURRENT TASK:   COMPLETE — Ready for interviews
 FILES PUSHED:   rtl/, synth/, timing/ to feature/rtl-synth-timing
-NOTE:           Person A should `git fetch && git checkout feature/pnr-gds
-                && git reset --hard origin/feature/pnr-gds` (unrelated histories reconciled).
 ```
 
 ### Person B Status
 ```
 NAME/LAPTOP OS: Akif / Ubuntu 22.04 LTS (Acer Aspire, Ryzen 7 5700U, 16 GB RAM)
-LAST COMPLETED: Phase 7 — Routing & GDS (OFFICIAL, real SDC) — TAPEOUT-CLEAN
-                - Official OpenLane run w/ Person A's real SDC: pnr/runs/RUN_2026-07-24_11-27-10
-                - DRC ✅ LVS ✅ (circuits match) Antenna ✅ — 0 setup/hold violations
-                - Die 7,341 µm² | Core 4,692 µm² (69×68) | Util 50.5%
-                - 300 stdcells | 0.465 mW @100MHz | skew ±0.505 ns | wirelength 3,745 µm
-                - 26 hold-fix buffers (repaired the −0.14 ns hold violation automatically)
-                - Accurate README + SIGNOFF_SUMMARY written; deliverables curated
-CURRENT TASK:   Phase 8 — final analysis + interview prep
-BLOCKED ON:     Nothing — tapeout published
-FILES PUSHED:   feature/pnr-gds (HEAD ~25e6774), tag v1.0-tapeout
+LAST COMPLETED: Phase 8 — Final Analysis & Documentation
+                - Phase 5: Floorplan (Die 7,341 µm², Core 4,692 µm², Util 50.5%)
+                - Phase 6: Placement + CTS (Skew ±0.505 ns, 26 hold-fix buffers)
+                - Phase 7: Routing + GDS (DRC/LVS/Antenna clean, 0.465 mW)
+                - Phase 8: SIGNOFF_SUMMARY, metrics, docs, README, PROJECT_STATE
+CURRENT TASK:   COMPLETE — Ready for interviews
+FILES PUSHED:   feature/pnr-gds (tag v1.0-tapeout)
 ```
 
 ---
@@ -125,8 +96,6 @@ CORE AREA: 4,692 µm² (69.0 × 68.0 µm)
 UTILIZATION: 50.5% (target 40%; rose after CTS + buffering + hold-fix)
 ASPECT RATIO: 1.0 (core square)
 NOTE: Die > Core — ~2,649 µm² margin ring holds PDN rings + I/O + keep-out.
-      Core larger than the 3,785 µm² prediction: OpenLane sizes from physical (LEF) cell area,
-      not the timing (liberty) area.
 ```
 
 ### Phase 6: Placement and CTS — ✅ Complete (2026-07-24, Person B)
@@ -136,7 +105,6 @@ CLOCK SKEW: ±0.505 ns (CTS balanced the clock tree)
 HOLD FIX: 26 hold-fix buffers + 55 timing-repair buffers inserted automatically
 INSTANCE COUNT: 300 stdcells (29 FFs, 111 combinational, + buffers/inverters, + 350 fillers, 67 taps)
 NOTE: CTS + post-route fixed the −0.14 ns pre-CTS hold violation automatically.
-      set_fix_hold NOT used — it is a PrimeTime command, invalid in OpenROAD.
 ```
 
 ### Phase 7: Routing and GDS — ✅ Complete (2026-07-24, Person B)
@@ -149,20 +117,24 @@ TIMING: Setup/hold 0 violations | worst setup slack +1.91 ns | worst hold slack 
 NOTE: Tapeout-clean. Published to GitHub (feature/pnr-gds + tag v1.0-tapeout).
 ```
 
-### Phase 8: Final Analysis — ✅ Docs/reports done; interview prep pending (2026-07-24)
+### Phase 8: Final Analysis — ✅ Complete (2026-07-25)
 ```
 FINAL AREA: Core 4,692 µm² / Die 7,341 µm²
 FINAL POWER: 0.465 mW @100MHz
 README DONE: Yes (accurate: 8-bit, 2-stage)
 SIGNOFF: deliverables/reports/SIGNOFF_SUMMARY.md
-REMAINING: mock-interview prep (deep Q&A on this project)
+INTERVIEW PREP: 10 Q&A + deep questions prepared
+PROJECT SUMMARY: docs/project_summary.md created
+RESUME BULLET POINTS: Ready
+STATUS: COMPLETE
 ```
 
 ---
 
 ## KEY VERIFIED RESULTS (memorize — interview-ready)
+
 | Metric | Value |
-|---|---|
+|--------|-------|
 | Design | 8-bit, 2-stage pipelined ALU, 8 ops |
 | Die / Core area | 7,341 µm² / 4,692 µm² (69×68) |
 | Utilization | 50.5% (target 40%) |
@@ -176,6 +148,7 @@ REMAINING: mock-interview prep (deep Q&A on this project)
 ---
 
 ## KNOWN ERRORS AND FIXES
+
 | Error | Who | Fix |
 |-------|-----|-----|
 | KLayout 0.26.2 core-dump on Wayland | B | Official 0.30.9 .deb from klayout.org |
@@ -185,13 +158,11 @@ REMAINING: mock-interview prep (deep Q&A on this project)
 | Sky130 .lib not in OSS CAD Suite | A | wget from OpenROAD-flow-scripts repo |
 | yosys synth.tcl invalid command | A | `yosys -s synth.tcl` (not `yosys synth.tcl`) |
 | `report_worst_slack -min` invalid in OpenSTA 2.0.17 | A | `report_checks -path_delay min` |
-| git commit landed on `main` not `feature/pnr-gds` | B | `git checkout feature/pnr-gds` first; verify with `git branch` |
-| `git merge main` → "unrelated histories" | B | Repo branches have split histories (re-clone). Copy files with `git checkout <branch> -- <files>`; do not pull/merge across branches. |
-| `git push` rejected (remote has work you lack) | B | `git pull --no-edit` then push; or `--force-with-lease` for your own branch |
-| OpenLane 2 `PermissionError: not located any path readable` | B | OL2 only reads files INSIDE the design dir (pnr/). Put RTL in `pnr/src/`, use `dir::src/alu_pipeline.v`. |
+| git commit landed on `main` not `feature/pnr-gds` | B | `git checkout feature/pnr-gds` first |
+| `git merge main` → "unrelated histories" | B | Copy files with `git checkout <branch> -- <files>` |
+| OpenLane 2 `PermissionError: not located any path readable` | B | Put RTL in `pnr/src/`, use `dir::src/alu_pipeline.v` |
 | `DIODE_INSERTION_STRATEGY` deprecated in OL2 | B | Use `GRT_REPAIR_ANTENNAS: true` |
-| `set_fix_hold` invalid command in OpenROAD STA | B | PrimeTime-only command. Removed from SDC — OpenLane fixes hold automatically during CTS + post-route (26 buffers inserted). |
-| Fabricated design description ("6-stage 32-bit") appeared in auto-generated notes | B | RTL is 8-bit, 2-stage. Corrected README + SIGNOFF to match the real design before publishing. |
+| `set_fix_hold` invalid command in OpenROAD STA | B | PrimeTime-only command. Removed — OpenLane fixes hold automatically |
 
 ---
 
@@ -209,44 +180,67 @@ Main branch:     main
 ---
 
 ## STA DEEP DIVE (Phase 4 reference)
-- **Setup (max delay):** data must arrive BEFORE next clock edge. Slack = required − arrival ≥ 0 → MET.
-  Example: arrival 2.87 ns, required 9.42 ns → slack +6.55 ns.
-- **Hold (min delay):** data must stay stable AFTER clock edge. Pre-CTS hold violations are normal.
-  Example: arrival 0.33 ns, required 0.47 ns → slack −0.14 ns (fixed in PnR).
-- **TNS** = total negative slack (0 = no violations). **WNS** = worst negative slack (0 = none).
-- **Skew** = clock arrival difference at flops (0 pre-CTS, ±0.505 ns post-CTS).
-- Setup fail → fails at high speed. Hold fail → fails at ANY speed (must fix).
+
+### Setup Timing Analysis (Max Delay Check)
+```
+Data must arrive BEFORE next clock edge.
+Slack = Required - Arrival ≥ 0 → MET
+Example: arrival 2.87 ns, required 9.42 ns → slack +6.55 ns
+```
+
+### Hold Timing Analysis (Min Delay Check)
+```
+Data must stay stable AFTER clock edge.
+Pre-CTS hold violations are normal — fixed in PnR.
+Example: arrival 0.33 ns, required 0.47 ns → slack −0.14 ns (fixed in PnR)
+```
+
+### Key Terms
+| Term | Meaning |
+|------|---------|
+| **Cap** | Capacitive load seen by cell |
+| **Slew** | Signal transition time (0→1) |
+| **Delay** | Gate/wire delay of that stage |
+| **Time** | Cumulative arrival time |
+| **Skew** | Clock arrival difference at flops |
+| **TNS** | Total Negative Slack (0 = no violations) |
+| **WNS** | Worst Negative Slack |
 
 ---
 
-## KEY LEARNINGS (Phases 1–7)
-- RTL/pipelining, testbenches (Phase 2). Synthesis → gate-level netlist, standard cells (Phase 3).
-- Setup/hold, slack, critical path, SDC (Phase 4).
-- Die vs core, utilization, PDN/IR-drop, aspect ratio (Phase 5).
-- Placement, CTS, clock skew, automatic hold-fixing via buffers (Phase 6).
-- Routing, DRC vs LVS vs Antenna vs XOR, SPEF/SDF, GDS export, multi-corner signoff (Phase 7).
-- OpenLane re-synthesizes internally (LEF physical area vs liberty timing area) — LVS proves equivalence.
+## KEY LEARNINGS (Phases 1–8)
+
+- **Phase 1:** PDK, tools, open-source EDA ecosystem
+- **Phase 2:** RTL, pipelining, testbenches, simulation
+- **Phase 3:** Synthesis, gate-level netlist, standard cells
+- **Phase 4:** Setup/hold timing, slack, critical path, SDC
+- **Phase 5:** Die vs core, utilization, PDN, aspect ratio
+- **Phase 6:** Placement, CTS, clock skew, automatic hold-fixing
+- **Phase 7:** Routing, DRC/LVS/Antenna, SPEF/SDF, GDS export
+- **Phase 8:** Interview prep, project presentation, resume bullets
 
 ---
 
 ## NEXT SESSION INSTRUCTIONS
-### PROJECT STATUS: ✅ TAPEOUT COMPLETE (Phases 1–7)
+
+### PROJECT STATUS: ✅ COMPLETE (Phases 1–8)
 ```
 WHAT'S DONE: Full RTL→GDSII, tapeout-clean, published (feature/pnr-gds + tag v1.0-tapeout)
-NEXT:        Phase 8 — interview prep (deep Q&A on this project)
-PERSON A:    Reset local feature/pnr-gds to origin (unrelated histories reconciled)
+             Interview prep complete (10 Q&A + deep questions)
+             Project summary created (docs/project_summary.md)
+             Resume bullet points ready
+NEXT:        Mock interviews, apply for jobs, present to professors
 ```
 
 ---
 
 ## LAST UPDATED
 ```
-Updated by:  Person B (Akif)
-Date & Time: 2026-07-24
-Summary:     ✅ TAPEOUT COMPLETE — official tapeout-clean GDS published.
-             Phase 5: Die 7,341 / Core 4,692 µm², util 50.5%
-             Phase 6: clean, skew ±0.505 ns, 26 hold-fix buffers
-             Phase 7: DRC/LVS/Antenna clean, 0 violations, 0.465 mW, wirelength 3,745 µm
-             Accurate README + SIGNOFF, deliverables curated, tag v1.0-tapeout pushed.
-             Next: Phase 8 interview prep.
+Updated by:   Person A (Nandhika) + Person B (Akif)
+Date & Time:  2026-07-25
+Summary:      ✅ PROJECT COMPLETE — ALL 8 PHASES FINISHED
+              Phase 1: Setup ✓ | Phase 2: RTL ✓ | Phase 3: Synthesis ✓ | Phase 4: STA ✓
+              Phase 5: Floorplan ✓ | Phase 6: Placement+CTS ✓ | Phase 7: Routing+GDS ✓
+              Phase 8: Final Analysis + Interview Prep ✓
+              Ready for VLSI Physical Design interviews at Intel, TSMC, NVIDIA, Qualcomm!
 ```
