@@ -30,4 +30,4 @@ Full details: `deliverables/reports/SIGNOFF_SUMMARY.md`.
 OpenLane 2.3.10 · Yosys · OpenROAD · OpenSTA · Magic · Netgen · KLayout · Sky130A
 
 ---
-*ECE final-year project. Physical design : Akif · RTL/Synth/STA : Nandhika*
+*ECE final-year mini project. Physical design : Akif · RTL/Synth/STA : Nandhika*
