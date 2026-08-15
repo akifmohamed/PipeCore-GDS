@@ -1,5 +1,7 @@
 # PipeCore-GDS
 
+![alu_pipeline — final GDSII layout (Sky130)](docs/gds_full.png)
+
 PipeCore-GDS is a complete, open-source RTL-to-GDSII physical design implementation of an 8-bit, 2-stage pipelined ALU targeting the SkyWater Sky130 (130 nm) process. The design is taken from synthesizable Verilog RTL all the way to a manufacturable, signoff-clean GDSII layout using only free, open-source EDA tools.
 
 The flow is orchestrated by [OpenLane 2](https://openlane2.readthedocs.io) and performs synthesis ([Yosys](https://yosyshq.net/yosys/)), static timing analysis ([OpenSTA](https://github.com/The-OpenROAD-Project/OpenSTA)), floorplanning, placement, clock-tree synthesis, and routing ([OpenROAD](https://theopenroadproject.org/)), followed by physical verification — DRC and LVS ([Magic](http://opencircuitdesign.com/magic/) / [Netgen](http://opencircuitdesign.com/netgen/)) — and GDS streaming and layout viewing ([KLayout](https://www.klayout.de/)). The final layout passes every signoff check with zero violations.
@@ -155,4 +157,4 @@ klayout -nn $PDK_ROOT/sky130A/libs.tech/klayout/tech/sky130A.lyt \
 
 ## License
 
-This project is released for educational and portfolio use. Add a `LICENSE` file (e.g., MIT or Apache-2.0) to define terms for reuse.
+This project is released under the [MIT License](./LICENSE).
