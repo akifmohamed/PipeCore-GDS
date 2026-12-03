@@ -93,11 +93,11 @@ module alu_tb;
             test_count = test_count + 1;
             if (result === expected && valid === 1'b1) begin
                 $display("[PASS] Test %0d: %s | a=%h, b=%h | result=%h (expected %h)",
-                         test_count, name, test_a, test_b, result, expected);
+                         test_count, op_name, test_a, test_b, result, expected);
                 pass_count = pass_count + 1;
             end else begin
                 $display("[FAIL] Test %0d: %s | a=%h, b=%h | result=%h (expected %h) | valid=%b",
-                         test_count, name, test_a, test_b, result, expected, valid);
+                         test_count, op_name, test_a, test_b, result, expected, valid);
                 fail_count = fail_count + 1;
             end
         end

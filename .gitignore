@@ -5,3 +5,7 @@ __pycache__/
 *.swp
 .DS_Store
 synth/sky130.lib
+
+# Verilator build artifacts
+obj_dir/
+*.vcd

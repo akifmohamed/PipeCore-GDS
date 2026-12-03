@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 /**
  * 8-bit Pipelined ALU (2-stage pipeline)
  * 
